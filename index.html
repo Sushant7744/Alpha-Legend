@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#312e81">
+  <title>Alpha Legend — Portfolio Tracker</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f4f3ff;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#172033;--muted:#64748b;--line:#e4e6ef;--purple:#6d28d9;--green:#087f5b;--red:#be123c}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 8% 0,#e9ddff,transparent 30rem),radial-gradient(circle at 96% 4%,#ffe4f2,transparent 28rem),#f7f8fc;color:var(--ink)}button,input,select{font:inherit}.shell{max-width:980px;margin:auto;padding:28px 18px 56px}.hero{padding:26px 28px;border-radius:22px;color:white;background:linear-gradient(125deg,#312e81,#7c3aed 58%,#db2777);box-shadow:0 16px 40px #4c1d9540}.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#ede9fe}.hero h1{font-size:clamp(1.7rem,5vw,2.4rem);margin:7px 0}.hero p{margin:0;color:#f5eefe}.tabs{display:flex;gap:8px;margin:18px 0}.tab{border:1px solid var(--line);border-radius:12px;padding:10px 16px;background:white;color:#475569;font-weight:750;cursor:pointer}.tab[aria-selected=true]{background:#5b21b6;color:white;border-color:#5b21b6}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 7px 24px #1720330b}.metric-label{color:var(--muted);font-size:.83rem;font-weight:700}.metric-value{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:850;margin-top:8px;letter-spacing:-.03em}.positive{color:var(--green)}.negative{color:var(--red)}.section{margin-top:16px}.section h2{font-size:1.05rem;margin:0 0 14px}.form-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:10px;align-items:end}.field label{display:block;color:#475569;font-size:.78rem;font-weight:750;margin:0 0 6px}.field input,.field select{width:100%;min-height:42px;border:1px solid #cbd5e1;border-radius:9px;padding:9px 10px;background:white;color:var(--ink)}.field input:focus,.field select:focus,button:focus-visible{outline:3px solid #c4b5fd;outline-offset:2px}.primary{min-height:42px;padding:0 16px;border:0;border-radius:9px;background:#6d28d9;color:white;font-weight:800;cursor:pointer}.primary:hover{background:#5b21b6}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0f5;font-size:.88rem}th{color:var(--muted);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}td.num{text-align:right;font-variant-numeric:tabular-nums}.type{display:inline-block;padding:4px 8px;border-radius:999px;background:#f1eafe;color:#5b21b6;font-size:.75rem;font-weight:750}.remove{border:0;background:transparent;color:var(--red);font-weight:700;cursor:pointer;padding:6px}.empty{padding:26px 10px;text-align:center;color:var(--muted)}.notice{margin:12px 0 0;color:var(--red);font-size:.86rem}.foot{margin-top:14px;color:var(--muted);font-size:.78rem;line-height:1.5}
+    @media(max-width:720px){.shell{padding:16px 12px 36px}.hero{padding:22px 18px}.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr 1fr}.form-grid .wide{grid-column:span 2}.form-grid button{width:100%}.tabs{display:grid;grid-template-columns:repeat(3,1fr)}.tab{padding:10px 6px;font-size:.84rem}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero"><div class="eyebrow">Portfolio tracker</div><h1>Alpha Legend</h1><p>Track your trading and investment performance in one place.</p></header>
+    <nav class="tabs" aria-label="Portfolio views">
+      <button class="tab" type="button" data-filter="all" aria-selected="true">Overall</button>
+      <button class="tab" type="button" data-filter="Trading" aria-selected="false">Trading</button>
+      <button class="tab" type="button" data-filter="Investment" aria-selected="false">Investment</button>
+    </nav>
+    <section class="grid" aria-label="Portfolio summary">
+      <article class="card"><div class="metric-label">Total invested</div><div class="metric-value" id="invested">₹0.00</div></article>
+      <article class="card"><div class="metric-label">Current value</div><div class="metric-value" id="current">₹0.00</div></article>
+      <article class="card"><div class="metric-label">Profit / loss</div><div class="metric-value" id="pl">₹0.00</div><div class="metric-label" id="percent">0.00%</div></article>
+    </section>
+    <section class="card section">
+      <h2>Add a position</h2>
+      <form id="position-form" class="form-grid">
+        <div class="field wide"><label for="name">Asset or trade name</label><input id="name" name="name" required maxlength="80" placeholder="e.g. Example Ltd"></div>
+        <div class="field"><label for="type">Category</label><select id="type" name="type"><option>Trading</option><option>Investment</option></select></div>
+        <div class="field"><label for="invested-input">Invested (₹)</label><input id="invested-input" name="invested" type="number" min="0.01" step="0.01" required inputmode="decimal"></div>
+        <div class="field"><label for="current-input">Current value (₹)</label><input id="current-input" name="current" type="number" min="0" step="0.01" required inputmode="decimal"></div>
+        <button class="primary" type="submit">Add</button>
+      </form>
+      <p class="notice" id="notice" role="status" hidden></p>
+    </section>
+    <section class="card section">
+      <h2 id="list-title">Your positions</h2>
+      <div class="table-wrap"><table><thead><tr><th>Asset / trade</th><th>Category</th><th class="num">Invested</th><th class="num">Current value</th><th class="num">P/L</th><th></th></tr></thead><tbody id="positions"></tbody></table></div>
+      <div id="empty" class="empty">No positions yet. Add one above to see your portfolio summary.</div>
+      <p class="foot">Your entries are saved in this browser on this device. This tracker is for record-keeping and does not provide live market prices or financial advice.</p>
+    </section>
+  </main>
+  <script>
+    (()=>{
+      const key='alpha-legend-positions-v1';
+      const money=new Intl.NumberFormat(undefined,{style:'currency',currency:'INR',maximumFractionDigits:2});
+      const form=document.querySelector('#position-form');
+      const body=document.querySelector('#positions');
+      const empty=document.querySelector('#empty');
+      const notice=document.querySelector('#notice');
+      let filter='all';
+      let entries=[];
+      try{const saved=localStorage.getItem(key);entries=saved?JSON.parse(saved):[];if(!Array.isArray(entries))throw new Error('Stored portfolio data is invalid.');}
+      catch(error){notice.hidden=false;notice.textContent='Could not load saved positions. Your browser storage may be unavailable or contain invalid data.';entries=[];}
+      const save=()=>{try{localStorage.setItem(key,JSON.stringify(entries));notice.hidden=true;}catch(error){notice.hidden=false;notice.textContent='Could not save your position. Check browser storage settings and available space.';}};
+      const show=(value)=>money.format(value);
+      function render(){
+        const visible=filter==='all'?entries:entries.filter(item=>item.type===filter);
+        body.replaceChildren();
+        let invested=0,current=0;
+        for(const item of visible){
+          invested+=item.invested;current+=item.current;
+          const tr=document.createElement('tr');
+          const name=document.createElement('td');name.textContent=item.name;
+          const kind=document.createElement('td');const badge=document.createElement('span');badge.className='type';badge.textContent=item.type;kind.append(badge);
+          const iv=document.createElement('td');iv.className='num';iv.textContent=show(item.invested);
+          const cv=document.createElement('td');cv.className='num';cv.textContent=show(item.current);
+          const pnl=item.current-item.invested;const pv=document.createElement('td');pv.className='num '+(pnl>=0?'positive':'negative');pv.textContent=show(pnl);
+          const action=document.createElement('td');const remove=document.createElement('button');remove.type='button';remove.className='remove';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+item.name);remove.addEventListener('click',()=>{entries=entries.filter(entry=>entry.id!==item.id);save();render();});action.append(remove);
+          tr.append(name,kind,iv,cv,pv,action);body.append(tr);
+        }
+        const pnl=current-invested;
+        document.querySelector('#invested').textContent=show(invested);
+        document.querySelector('#current').textContent=show(current);
+        const pnlEl=document.querySelector('#pl');pnlEl.textContent=show(pnl);pnlEl.className='metric-value '+(pnl>=0?'positive':'negative');
+        document.querySelector('#percent').textContent=(invested?((pnl/invested)*100:0).toFixed(2):'0.00')+'% return';
+        empty.hidden=visible.length>0;
+        document.querySelector('#list-title').textContent=filter==='all'?'Your positions':filter+' positions';
+      }
+      document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;document.querySelectorAll('.tab').forEach(tab=>tab.setAttribute('aria-selected',String(tab===button)));render();}));
+      form.addEventListener('submit',event=>{
+        event.preventDefault();const data=new FormData(form);
+        const item={id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),name:String(data.get('name')).trim(),type:String(data.get('type')),invested:Number(data.get('invested')),current:Number(data.get('current'))};
+        if(!item.name||!Number.isFinite(item.invested)||item.invested<=0||!Number.isFinite(item.current)||item.current<0)return;
+        entries.unshift(item);save();form.reset();render();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
